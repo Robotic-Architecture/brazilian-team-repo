@@ -4,7 +4,7 @@
 Plain rclpy script, run inside the robot container (docker exec) or on a laptop on the robot's network:
 it publishes timed /cmd_vel commands to the wavego_driver, asks for the measurements after each trial,
 logs the battery voltage, then computes mean / std per test and the calibration values
-(v_forward, w_left, w_right, heading_drift_deg_per_m) used by the open_loop node (défi 2).
+(v_forward, w_left, w_right, heading_drift_deg_per_m) used by the open_loop node (challenge 2).
 
     python3 motion_tests.py                                   # forward, backward, turns, 3 trials each
     python3 motion_tests.py --tests forward --repeats 5 --duration 8
@@ -235,7 +235,7 @@ def main():
     print(f"\nSaved {csv_path}, summary_{stamp}.json, calibration_{stamp}.json in {out}/")
     if {"v_forward", "w_left", "w_right"} <= calib.keys():
         comp = f" -p heading_drift_deg_per_m:={calib['heading_drift_deg_per_m']}" if "heading_drift_deg_per_m" in calib else ""
-        print("open_loop (défi 2) with these values:\n"
+        print("open_loop (challenge 2) with these values:\n"
               f"  python3 open_loop_node.py --ros-args -p v_forward:={calib['v_forward']} "
               f"-p w_left:={calib['w_left']} -p w_right:={calib['w_right']}{comp}")
     close()

@@ -1,9 +1,9 @@
-"""Défi 2 as a ROS 2 node: follow a loop of waypoints in open loop by publishing /cmd_vel.
+"""Challenge 2 as a ROS 2 node: follow a loop of waypoints in open loop by publishing /cmd_vel.
 
 The loop is a polygon of waypoints (x, y in meters). For each leg the robot turns in place
 by the heading change, then walks straight; durations come from the calibrated speeds.
 
-    python3 open_loop_node.py                                            # défi 2 rectangle, compensated
+    python3 open_loop_node.py                                            # challenge 2 rectangle, compensated
     python3 open_loop_node.py --ros-args -p heading_drift_deg_per_m:=0.0 # same, without compensation
     python3 open_loop_node.py --ros-args -p waypoints:="[0.0, 0.0, 2.0, 0.0, 2.0, 1.0]" -p laps:=2
 """
@@ -60,9 +60,9 @@ def compensate(steps, heading_drift_deg_per_m=0.0):
 class OpenLoop(Node):
     def __init__(self):
         super().__init__("open_loop")
-        # default = the défi 2 rectangle in the classroom (128 x 70 cm, counterclockwise: left turns only)
+        # default = the challenge 2 rectangle in the classroom (128 x 70 cm, counterclockwise: left turns only)
         self.declare_parameter("waypoints", [0.0, 0.0, 1.28, 0.0, 1.28, 0.70, 0.0, 0.70])
-        # defaults = motion_tests of 30/11 (resultados/)
+        # defaults = measured with motion_tests.py on 30/11
         self.declare_parameter("v_forward", 0.111)  # m/s
         self.declare_parameter("w_left", 63.3)      # deg/s
         self.declare_parameter("w_right", 56.3)     # deg/s

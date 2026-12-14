@@ -1,4 +1,4 @@
-# imagem Docker compilada (~600 MB): gerar com wavego_ros2/scripts/build_arm64.sh
+# compiled Docker image (~600 MB): build it with wavego_ros2/scripts/build_arm64.sh
 *.tar.gz
 __pycache__/
 *.pyc
