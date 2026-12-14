@@ -1,0 +1,18 @@
+# ArUco markers used for localization (lower row on the arena walls). Arena 2.00 x 1.47 m, origin at the
+# corner of the official drawing, x along the long wall, y along the short wall.
+# The turret targets on top of the walls are NOT listed: they are never used for localization.
+dictionary: DICT_4X4_50
+marker_size: 0.095          # m, side of the black square
+markers:                    # center x, y, z in m; yaw = direction of the normal pointing into the arena (deg)
+  1:  {x: 0.40, y: 0.00, z: 0.14, yaw: 90}
+  2:  {x: 0.80, y: 0.00, z: 0.14, yaw: 90}
+  3:  {x: 1.20, y: 0.00, z: 0.14, yaw: 90}
+  4:  {x: 1.60, y: 0.00, z: 0.14, yaw: 90}
+  5:  {x: 2.00, y: 0.49, z: 0.14, yaw: 180}
+  6:  {x: 2.00, y: 0.98, z: 0.14, yaw: 180}
+  7:  {x: 1.60, y: 1.47, z: 0.14, yaw: -90}
+  8:  {x: 1.20, y: 1.47, z: 0.14, yaw: -90}
+  9:  {x: 0.80, y: 1.47, z: 0.14, yaw: -90}
+  10: {x: 0.40, y: 1.47, z: 0.14, yaw: -90}
+  11: {x: 0.00, y: 0.98, z: 0.14, yaw: 0}
+  12: {x: 0.00, y: 0.49, z: 0.14, yaw: 0}

@@ -18,3 +18,16 @@ camera_bridge:
     host: "127.0.0.1"        # host/camera_bridge.py runs on the robot, outside the container
     port: 8555
     frame_id: "camera"
+
+# Challenge 3 (launch with localizer:=true). Camera position in the robot frame (x forward, y left, z up,
+# origin on the floor under the body center): lens ~9 cm ahead of the center (Waveshare drawing, 180 mm long
+# Pi 5 kit), centered, ~10 cm above the floor (measured), looking horizontally.
+aruco_localizer:
+  ros__parameters:
+    calibration_file: "/data/camera_calibration.npz"   # ~/wavego_ros2/data on the robot
+    camera_x: 0.09
+    camera_y: 0.0
+    camera_z: 0.10
+    camera_pitch_down_deg: 0.0
+    max_height_error: 0.08   # m, rejects markers that do not fit the camera height (turret targets)
+    max_reproj_px: 3.0

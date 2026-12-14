@@ -3,3 +3,5 @@
 __pycache__/
 *.pyc
 .pytest_cache/
+# robot data: calibration images and files
+wavego_ros2/data/
