@@ -1,0 +1,3 @@
+time,test,trial,duration_s,battery_v,gait_delay,gait_iterate,extended_z,mass_adjust,distance_m,drift_cm,heading_deg,angle_deg,center_shift_cm,speed,bag
+2026-11-30T18:23:49,forward,1,5.0,7.190659999847412,5,0.02,35.0,21,,,,,,,
+2026-11-30T18:24:26,forward,2,5.0,7.190239906311035,5,0.02,35.0,21,,,,,,,
