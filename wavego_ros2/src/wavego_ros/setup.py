@@ -28,7 +28,7 @@ setup(
             "motion_tests = wavego_ros.motion_tests:main",
             "diag_servos = wavego_ros.diag_servos:main",
             "aruco_localizer = wavego_ros.aruco_localizer_node:main",
-            "save_frames = wavego_ros.save_frames:main",
+            "calib_capture = wavego_ros.calib_capture:main",
         ],
     },
 )

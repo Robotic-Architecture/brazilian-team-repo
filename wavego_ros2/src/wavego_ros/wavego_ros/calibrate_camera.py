@@ -97,7 +97,7 @@ def calibrate_from_camera(cam_index, cols, rows, square_size_m):
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Intrinsic camera calibration (Zhang). Robot images: save them with save_frames, then use --images.")
+    parser = argparse.ArgumentParser(description="Intrinsic camera calibration (Zhang). Robot images: take them with calib_capture, then use --images.")
     parser.add_argument("--cols", type=int, default=8, help="Inner corners, horizontal (official board: 8x6)")
     parser.add_argument("--rows", type=int, default=6, help="Inner corners, vertical")
     parser.add_argument("--square-size", type=float, default=0.025, help="Square side in meters (official board printed at 100%%: 0.025)")

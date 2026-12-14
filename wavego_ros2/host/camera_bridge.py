@@ -8,7 +8,7 @@ TCP port; the `camera_bridge` ROS 2 node in the container publishes them.
 
 Frame format on the socket: 8-byte double timestamp (s) + 4-byte uint length + JPEG bytes (big-endian).
 
-    python3 camera_bridge.py                       # 640x480, 15 fps, color
+    python3 camera_bridge.py                       # 1296x972, 15 fps, color (OV5647 160 deg, full field binned)
     python3 camera_bridge.py --width 1456 --height 1088 --gray   # IMX296 mono, full size
 """
 import argparse
@@ -23,8 +23,8 @@ from picamera2 import Picamera2
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--port", type=int, default=8555)
-    ap.add_argument("--width", type=int, default=640)
-    ap.add_argument("--height", type=int, default=480)
+    ap.add_argument("--width", type=int, default=1296)  # the camera calibration is valid for this size only
+    ap.add_argument("--height", type=int, default=972)
     ap.add_argument("--fps", type=float, default=15.0)
     ap.add_argument("--quality", type=int, default=80)
     ap.add_argument("--gray", action="store_true", help="send 1-channel images (mono camera such as IMX296 BW)")
