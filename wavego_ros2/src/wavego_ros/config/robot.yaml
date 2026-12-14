@@ -1,0 +1,20 @@
+# On the robot this file is ~/wavego_ros2/robot.yaml (mounted in the container by docker-compose):
+# edit it there and restart with `docker compose up`, no image rebuild needed.
+
+wavego_driver:
+  ros__parameters:
+    port: ""                 # empty = auto (/dev/ttyAMA0 on Pi 5, /dev/serial0 on Pi 4)
+    baud: 115200
+    cmd_timeout: 0.5         # s without /cmd_vel -> stop
+    resend_period: 0.2       # s
+    linear_threshold: 0.05   # |linear.x| above this -> walk
+    angular_threshold: 0.1   # |angular.z| above this -> turn in place
+    prefer: "turn"           # the gait cannot walk and turn together
+
+# Frames from host/camera_bridge.py (Picamera2). Size / gray are options of that script, e.g. for the
+# IMX296 mono camera: camera_bridge.py --width 1456 --height 1088 --gray
+camera_bridge:
+  ros__parameters:
+    host: "127.0.0.1"        # host/camera_bridge.py runs on the robot, outside the container
+    port: 8555
+    frame_id: "camera"

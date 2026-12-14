@@ -1,0 +1,5 @@
+# compiled Docker image (~600 MB): build it with wavego_ros2/scripts/build_arm64.sh
+*.tar.gz
+__pycache__/
+*.pyc
+.pytest_cache/
